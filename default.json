@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": ["My Renovate standard: every repository's renovate.json extends it as local>RemkoMolier/.github"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "semanticCommits": "enabled",
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "description": ["Claude Code stays on its stable version, which only its npm package names; mise gets that version from GitHub"],
+      "matchManagers": ["mise"],
+      "matchDepNames": ["claude"],
+      "overrideDatasource": "npm",
+      "overridePackageName": "@anthropic-ai/claude-code",
+      "extractVersion": "^v?(?<version>.+)$",
+      "followTag": "stable"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": ["A version in a workflow, marked on the line before: # renovate: datasource=<datasource> depName=<name> [extractVersion=<regex>]"],
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: extractVersion=(?<extractVersion>\\S+))?\\s*\\n\\s*[\\w-]+:\\s*\"?(?<currentValue>[^\\s\"]+)\"?"
+      ]
+    }
+  ]
+}
